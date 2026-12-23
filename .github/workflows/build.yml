@@ -1,0 +1,20 @@
+name: Build AveraWarden
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Extract AveraWarden.zip
+        run: unzip -o AveraWarden.zip
+      - name: Build with Maven
+        run: mvn -f AveraWarden/pom.xml clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AveraWarden-JAR
+          path: AveraWarden/target/AveraWarden-*.jar
+          
